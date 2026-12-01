@@ -84,7 +84,7 @@ function build(i){
  return{sx,dx,rocks,logs,P,idx:i};
 }
 const g={mode:'title',lvl:0,stars:[],L:null,b:null,calm:100,t:0,cool:0,last:0,oar:[0,0],part:[],msg:'',msgT:0,
- bumpCool:0,result:null,time:0,best:+(localStorage.getItem('qc_best')||0),shake:0,hintT:0,strokes:0};
+ bumpCool:0,result:null,time:0,best:(()=>{try{return +localStorage.getItem('qc_best')||0}catch(e){return 0}})(),shake:0,hintT:0,strokes:0};
 function waterVel(x,y,t){
  const L=g.L;if(!L)return[0,0];
  const k=Math.sin(Math.PI*clamp((y-60)/420,0,1)),c=L.P.cur*(.35+.65*k);
